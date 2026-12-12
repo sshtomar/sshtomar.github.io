@@ -4,8 +4,10 @@ Jekyll site, built and deployed by GitHub Actions on every push to `main`.
 
 ## Writing
 - **Essay:** add `_posts/YYYY-MM-DD-title.md` with `layout: post`, `title` and `date`.
-- **Short note:** create the `_notes` folder if needed and add `_notes/YYYY-MM-DD-title.md` with `title` and `date`. The Notes
-  section and nav link appear once the first note exists.
+- **Short note:** create the `_notes` folder if needed and add `_notes/YYYY-MM-DD-anything.md`.
+  The only front matter it needs is `date: YYYY-MM-DD`; no title. Notes appear in full, newest
+  first, on `/notes/`, and the latest three on the home page. Each has a link of its own
+  (`/notes/#file-name`). Notes are not in the RSS feed, and margin notes do not work inside them.
 - **Project:** add an entry to `_data/projects.yml`.
 
 ## Margin notes

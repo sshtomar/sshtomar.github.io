@@ -6,9 +6,8 @@ permalink: /notes/
 
 <h1>Notes</h1>
 <p class="dim">Short, dated, unpolished.</p>
-<ul class="list">
-  {% assign notes = site.notes | sort: "date" | reverse %}
-  {% for note in notes %}
-  <li><a href="{{ note.url | relative_url }}">{{ note.title }}</a><span class="meta">{{ note.date | date: "%-d %b %Y" }}</span></li>
-  {% endfor %}
-</ul>
+
+{% assign notes = site.notes | sort: "date" | reverse %}
+{% for note in notes %}
+{% include note.html note=note %}
+{% endfor %}
