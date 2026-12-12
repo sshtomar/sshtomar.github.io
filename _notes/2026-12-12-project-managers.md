@@ -1,4 +1,5 @@
 ---
+title: "Project managers on technical projects"
 date: 2026-12-12
 ---
 
