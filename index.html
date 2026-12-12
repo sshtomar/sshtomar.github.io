@@ -20,11 +20,14 @@ title: Home
 {% if site.notes.size > 0 %}
 <section id="notes">
   <h2>Notes</h2>
-  {% assign notes = site.notes | sort: "date" | reverse %}
-  {% for note in notes limit: 3 %}
-  {% include note.html note=note %}
-  {% endfor %}
-  <p><a href="/notes/">All notes</a></p>
+  <ul class="list">
+    {% assign notes = site.notes | sort: "date" | reverse %}
+    {% for note in notes limit: 5 %}
+    {% assign note_id = note.path | split: "/" | last | split: "." | first %}
+    <li><a href="/notes/#{{ note_id }}">{{ note.title }}</a><span class="meta">{{ note.date | date: "%-d %b %Y" }}</span></li>
+    {% endfor %}
+  </ul>
+  {% if site.notes.size > 5 %}<p><a href="/notes/">All notes</a></p>{% endif %}
 </section>
 {% endif %}
 

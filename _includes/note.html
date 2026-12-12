@@ -1,9 +1,10 @@
 {%- comment -%}
-  One note in the stream: its date, then its text in full.
+  One note in the stream: its title, its date, then its text in full.
   Parameter: note (a document from the notes collection).
 {%- endcomment -%}
 {%- assign note_id = include.note.path | split: "/" | last | split: "." | first -%}
 <article class="note" id="{{ note_id }}">
+  <h2 class="note-title">{{ include.note.title }}</h2>
   <p class="note-date"><a href="/notes/#{{ note_id }}">{{ include.note.date | date: "%-d %b %Y" }}</a></p>
   <div class="prose">{{ include.note.content | markdownify }}</div>
 </article>

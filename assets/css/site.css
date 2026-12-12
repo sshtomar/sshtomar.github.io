@@ -60,7 +60,8 @@ section{margin-bottom:40px}
 .more-writing h3{color:var(--dim);font-weight:400;margin-bottom:4px}
 
 /* Notes stream: date, then the note in full */
-.note{margin:0 0 28px}
+.note{margin:0 0 44px;scroll-margin-top:24px}
+main .note-title{margin:0}
 .note-date{margin:0 0 2px;color:var(--dim)}
 .note-date a{color:var(--dim);text-decoration:none}
 .note-date a:hover{color:var(--ink);text-decoration:underline}
