@@ -30,6 +30,8 @@ AI became a collaborator that never tired. For well-defined problems—parsing o
 
 Marc Andreessen describes this as the superpowered individual: "The really great people are becoming spectacularly great. If you're very good at it and you can really harness AI, you can become not just great, but spectacularly productive."
 
+{% include sidenote.html sketch="three-bars" text="Boilerplate, statistics, UX decisions. The gain shrinks as the thinking grows." %}
+
 I felt this. The multiplier was real—maybe 3-5x overall. But gains weren't uniform. Boilerplate: 10x faster. Complex statistical logic: 2x. Novel UX decisions: same speed, but with more options to consider.
 
 ## The Combination Effect
@@ -52,7 +54,9 @@ AI doesn't eliminate the need for understanding—it raises the bar for what und
 
 The builders who thrive won't be those who type fastest. They'll be those who think clearest. Who can articulate problems precisely. Who know enough about enough domains to spot when AI is wrong.
 
-Code is cheap. Judgment is not.
+{% include sidenote.html text="The whole post in six words." %}
+
+<span class="mark">Code is cheap. Judgment is not.</span>
 
 ## What I Learned
 

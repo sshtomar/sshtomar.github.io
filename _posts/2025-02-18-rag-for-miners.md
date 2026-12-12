@@ -16,6 +16,8 @@ The real work was understanding how miners actually use the thing, where it fail
 
 We built and tested the system with well-formed technical questions. Tested with internal technical stakeholders as well.
 
+{% include sidenote.html sketch="tablet" text="Thirty characters, typed with gloves on." %}
+
 When we went for customer trials, the average query was 30 characters. Some were a single word.
 
 "fuses"
@@ -40,7 +42,9 @@ We also categorized our queries using topic modelling -- something I picked from
 
 This pattern is everywhere in production RAG systems and almost never measured. Standard evals ask: did it retrieve relevant documents? Is the answer grounded? Is it correct? Nobody asks: when the system couldn't answer, did it fail usefully or just shrug?
 
-Measure the non-answer rate.
+{% include sidenote.html text="If I kept one line from this post, it would be this one." %}
+
+<span class="mark">Measure the non-answer rate.</span>
 
 ## Build evaluations from production feedback
 
@@ -63,6 +67,8 @@ Stakeholder asked this. It's the right question.
 The end users are mining companies running million-dollar drilling rigs underground. When a rig breaks, the operator either fixes it or waits for a technician. Every hour of downtime is lost production.
 
 The bot collapses the time between "something's wrong" and "I know what to do." Finding a part number, looking up a procedure, identifying a fault code. Even small time savings per incident compound across hundreds of machines.
+
+{% include sidenote.html sketch="one-in-six" text="One shrug in six is enough to lose them." %}
 
 But a bot that shrugs at 1 in 6 queries trains users to stop trusting it. Users would leave silently. Once they stop asking, ROI drops to zero regardless of how good the technology is.
 
