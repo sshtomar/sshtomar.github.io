@@ -1,0 +1,8 @@
+{%- comment -%}
+  A blue-ink note in the left margin. Usage is in README.md.
+  Parameters: text (the words), sketch (optional: a file name in
+  _includes/sketches/, without the .svg ending).
+{%- endcomment -%}
+<aside class="ink">
+{%- if include.sketch -%}{%- capture sketch_file -%}sketches/{{ include.sketch }}.svg{%- endcapture -%}{% include {{ sketch_file }} %}{%- endif -%}
+{{ include.text }}</aside>

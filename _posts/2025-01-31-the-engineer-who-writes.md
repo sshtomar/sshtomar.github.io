@@ -18,13 +18,17 @@ Every engineer now believes they can be a PM and a designer—because with AI, t
 
 The traditional path was linear: junior engineer, senior engineer, staff engineer, principal engineer. Or: APM, PM, senior PM, director of product. Climb the ladder in your lane.
 
+{% include sidenote.html sketch="ladder" text="A ladder on its side is a bridge." %}
+
 That ladder is now horizontal.
 
 The most valuable people I know are hard to title. They're engineers who can run customer discovery calls. Product managers who can read a codebase and spot architectural risk. Designers who can write SQL and ship experiments.
 
 ## What This Means Practically
 
-If you're an engineer: learn to write. Not just code comments—actual prose. Write about technical decisions. Write about product tradeoffs. Write about what you're learning. Writing forces clarity.
+{% include sidenote.html text="Hence this site." %}
+
+If you're an engineer: learn to write. Not just code comments—actual prose. Write about technical decisions. Write about product tradeoffs. Write about what you're learning. <span class="mark">Writing forces clarity.</span>
 
 If you're a PM: learn to read code. You don't need to ship production features. You need to understand what's possible, what's expensive, and what's being oversimplified. Technical literacy changes the questions you ask.
 
