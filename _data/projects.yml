@@ -1,0 +1,4 @@
+# One entry per project shown on the home page.
+- name: Inquiro
+  url: https://inquiro.dev
+  description: A statistical analysis platform for researchers

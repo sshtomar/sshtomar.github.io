@@ -3,22 +3,44 @@ layout: default
 title: Home
 ---
 
-<section class="hero-section animate-in">
-  <hr class="hero-rule">
-  <h1 class="hero-title">Shubham Tomar</h1>
-  <p class="hero-subtitle">Machine Learning Engineer exploring the intersection of AI, product, and craft.</p>
+<section>
+  <p>Machine Learning Engineer exploring the intersection of AI, product, and craft.</p>
 </section>
 
-<section id="writing" class="writing-section animate-in delay-1">
-  <h2 class="section-heading">Writing</h2>
-  <ul class="post-list">
+<section id="writing">
+  <h2>Writing</h2>
+  <ul class="list">
     {% for post in site.posts %}
-    <li>
-      <a href="{{ post.url | relative_url }}">
-        <span class="post-title">{{ post.title }}</span>
-        <span class="post-date">{{ post.date | date: "%b %Y" }}</span>
-      </a>
-    </li>
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="meta">{{ post.date | date: "%b %Y" }}</span></li>
     {% endfor %}
   </ul>
+</section>
+
+{% if site.notes.size > 0 %}
+<section id="notes">
+  <h2>Notes</h2>
+  <ul class="list">
+    {% assign notes = site.notes | sort: "date" | reverse %}
+    {% for note in notes limit: 5 %}
+    <li><a href="{{ note.url | relative_url }}">{{ note.title }}</a><span class="meta">{{ note.date | date: "%-d %b" }}</span></li>
+    {% endfor %}
+  </ul>
+  <p><a href="/notes/">All notes</a></p>
+</section>
+{% endif %}
+
+{% if site.data.projects.size > 0 %}
+<section id="projects">
+  <h2>Projects</h2>
+  <ul class="list">
+    {% for project in site.data.projects %}
+    <li><a href="{{ project.url }}">{{ project.name }}</a><span class="meta">{{ project.description }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section id="reading">
+  <h2>Reading</h2>
+  <p>Now: <i>Designing Data-Intensive Applications</i>, Martin Kleppmann. <a href="/reading/">The full list</a></p>
 </section>

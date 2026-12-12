@@ -11,3 +11,17 @@ plugins:
   - jekyll-paginate
 paginate: 10
 paginate_path: "/page/:num/"
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+defaults:
+  - scope:
+      type: notes
+    values:
+      layout: post
+exclude:
+  - README.md
+  - vendor
+  - Gemfile
+  - Gemfile.lock
