@@ -4,72 +4,63 @@ title: "Building Inquiro: When Code Becomes Cheap"
 date: 2025-01-31
 ---
 
-Kailash Nadh recently wrote that LLMs have inverted the old adage: "Talk is cheap, show me the code" has become "Code is cheap, show me the talk."
+Kailash Nadh recently wrote that large language models (LLMs) have reversed an old saying among programmers. The old saying was "Talk is cheap, show me the code", and Nadh's version is "Code is cheap, show me the talk."
 
-He's right. And I have proof.
+I agree with him, and my own project is an example. I built [Inquiro](https://inquiro.dev), a statistical analysis platform for researchers, in weeks instead of months. I didn't cut corners to do it. Writing code now costs very little, and I already had what Nadh calls "the talk", which is a clear description of what to build.
 
-I built [Inquiro](https://inquiro.dev)—a statistical analysis platform for researchers—in weeks, not months. Not because I cut corners. Because code is cheap now, and what I had was the talk.
+## How the bottleneck moved from typing to thinking
 
-## The Inversion
+For decades, typing was the slowest part of building software. A developer could imagine features faster than they could implement them. Ideas cost little, and execution cost a lot.
 
-For decades, typing was the bottleneck. You could imagine features faster than you could implement them. Ideas were cheap; execution was expensive.
+AI coding tools have removed the typing bottleneck. People used to say "Programming is 90% thinking and 10% typing", and the saying is now literally true. The scarce resource is the thinking, which means the ability to say what you want and to design a system that provides it. Once the thinking is done, the AI can write most of the code.
 
-That's over.
+Inquiro required design sense, statistical knowledge, and judgment about architecture. It needed someone who understood what researchers need, e.g., why standard errors matter and how assumption checks should appear in a UI. AI handled most of the implementation.
 
-"Programming is 90% thinking and 10% typing" was always true in spirit. Now it's true literally. The thinking—what Nadh calls "the talk"—is the scarce resource. The ability to articulate what you want, to architect systems, to imagine solutions. The code follows.
+## What I did and what the AI did
 
-Inquiro required design sensibility, statistical knowledge, and architectural judgment. It needed someone who understood what researchers actually need, why standard errors matter, how assumption checks should surface in a UI. The implementation? AI handled most of it.
+I didn't write the code for Inquiro myself. I described what I wanted, and the AI wrote it.
 
-## What I Actually Did
+First, I described a clean interface that looks rigorous to a researcher. Second, I described a pipeline that generates reproducible Python code with proper diagnostics. Third, I asked for automatic checks for heteroskedasticity, influential observations, and pre-trends. Heteroskedasticity means that the size of the errors changes across the data. A pre-trend is a difference in how the groups were changing before the treatment started. I wanted results that researchers can trust and cite.
 
-I didn't write Inquiro. I directed it.
+The AI worked as a collaborator that didn't get tired. For well-defined problems, e.g., parsing outputs and formatting tables, it generated working code faster than I could type. For ambiguous problems, I still had to do the thinking myself. For example, I had to decide how the interface should respond when a statistical assumption fails, and then the AI implemented my answer.
 
-I described what I wanted: a clean interface that signals rigor. A pipeline that generates reproducible Python code with proper diagnostics. Automatic checks for heteroskedasticity, influential observations, pre-trend validation. Results that researchers can trust and cite.
+Marc Andreessen has a name for a person who works in the way I described, which is the superpowered individual. He says, "The really great people are becoming spectacularly great. If you're very good at it and you can really harness AI, you can become not just great, but spectacularly productive."
 
-AI became a collaborator that never tired. For well-defined problems—parsing outputs, formatting tables, handling edge cases—it generated working code faster than I could type. For ambiguous problems—how should the UX respond when an assumption fails?—I still had to think. AI implemented my answers.
+{% include sidenote.html sketch="three-bars" text="The gain shrinks as the task needs more thinking." %}
 
-Marc Andreessen describes this as the superpowered individual: "The really great people are becoming spectacularly great. If you're very good at it and you can really harness AI, you can become not just great, but spectacularly productive."
+My experience matched his description. I estimate that I worked 3 to 5 times faster overall, but the gain depended on the task. Boilerplate code went about 10 times faster, and complex statistical logic went about 2 times faster. Novel UX decisions took the same time as before, although I had more options to consider.
 
-{% include sidenote.html sketch="three-bars" text="Boilerplate, statistics, UX decisions. The gain shrinks as the thinking grows." %}
+## Why being competent in several fields helped
 
-I felt this. The multiplier was real—maybe 3-5x overall. But gains weren't uniform. Boilerplate: 10x faster. Complex statistical logic: 2x. Novel UX decisions: same speed, but with more options to consider.
+Andreessen also describes what he calls a "Mexican standoff" between product managers, engineers, and designers. Each group now believes it can do the jobs of the other two, and each group is correct.
 
-## The Combination Effect
+He also says, "The additive effect of being good at two things is more than double. The additive effect of being good at three things is more than triple. You become a super relevant specialist in the combination of the domains."
 
-Andreessen also talks about what he calls the "Mexican standoff" between product managers, engineers, and designers. Everyone now believes they can do each other's jobs—and they're correct.
+Building Inquiro required product sense, engineering judgment, statistical knowledge, and design intuition. I used product sense to know what researchers need, and engineering judgment to design the system. I used statistical knowledge to keep the methods rigorous, and design intuition to make the product usable.
 
-But the real insight is this: "The additive effect of being good at two things is more than double. The additive effect of being good at three things is more than triple. You become a super relevant specialist in the combination of the domains."
+I'm not world-class at any one of the four skills, but I'm competent at all of them. AI made me faster at each one, so I could build a product that would previously have needed a team.
 
-Building Inquiro required that combination. Product sense to know what researchers need. Engineering judgment to architect the system. Statistical knowledge to ensure methodological rigor. Design intuition to make it usable.
+## Nadh's warning about foundational skills
 
-I'm not world-class at any one of these. But I'm competent at all of them. And AI amplified each one. The combination—plus leverage—let me build what would have required a team.
+Nadh is concerned that younger developers may never build foundational skills, and that they may depend on tools they don't understand. I agree that the risk exists, but I would describe it differently.
 
-## The Nadh Warning
+A person who builds with AI needs more understanding than before. For example, you can't evaluate AI output unless you know what good output looks like. You also can't direct the implementation or debug the generated code unless you understand the system you're building.
 
-Nadh raises a concern worth taking seriously: younger developers risk never building foundational skills, becoming dependent on tools they don't understand.
+The builders who do well will be the ones who think most clearly, and typing speed will count for little. They can state a problem precisely, and they know enough about several fields to notice when the AI is wrong.
 
-I agree this is a risk. But I'd frame it differently.
+{% include sidenote.html text="The whole post in one sentence." %}
 
-AI doesn't eliminate the need for understanding—it raises the bar for what understanding means. You can't evaluate AI output without knowing what good looks like. You can't direct implementation without knowing what you're building. You can't debug generated code without understanding the system.
+<span class="mark">Code is cheap, and judgment is not.</span>
 
-The builders who thrive won't be those who type fastest. They'll be those who think clearest. Who can articulate problems precisely. Who know enough about enough domains to spot when AI is wrong.
+## What I learned from building Inquiro
 
-{% include sidenote.html text="The whole post in six words." %}
+Inquiro includes methodological best practices from J-PAL, DIME, and other research institutions. For example, it applies cluster-robust standard errors, and it checks for pre-trends and influential observations. I didn't hardcode the practices as rules. I described what rigorous analysis looks like, and the AI implemented my description.
 
-<span class="mark">Code is cheap. Judgment is not.</span>
+I supplied the vision, the requirements, and the quality bar, and the AI supplied the code.
 
-## What I Learned
+AI didn't do all of the work. AI made the work cheap enough that one person who thinks clearly can build what used to need several people.
 
-Inquiro embeds methodological best practices from J-PAL, DIME, and other research institutions. It knows about cluster-robust standard errors, pre-trend validation, influential observations—not because I hardcoded rules, but because I could articulate what rigor looks like and AI could implement it.
+## Sources
 
-The product exists because I had the talk. The vision, the requirements, the quality bar. AI provided the code.
-
-That's the shift. Not AI doing the work. AI making the work cheap enough that one person with clear thinking can build what previously required many.
-
-Show me the talk.
-
----
-
-**Sources:**
 - Kailash Nadh, [Code is Cheap](https://nadh.in/blog/code-is-cheap/)
 - Marc Andreessen on Lenny's Podcast, [The AI Future](https://www.youtube.com/watch?v=87Pm0SGTtN8)
