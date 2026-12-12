@@ -59,6 +59,13 @@ section{margin-bottom:40px}
 .more-writing{margin-top:48px}
 .more-writing h3{color:var(--dim);font-weight:400;margin-bottom:4px}
 
+/* Notes stream: date, then the note in full */
+.note{margin:0 0 28px}
+.note-date{margin:0 0 2px;color:var(--dim)}
+.note-date a{color:var(--dim);text-decoration:none}
+.note-date a:hover{color:var(--ink);text-decoration:underline}
+.note .prose > :last-child{margin-bottom:0}
+
 /* Margin notes: blue ink, hung in the left margin beside the paragraph
    that follows them. */
 .ink{float:left;clear:left;width:var(--margin);margin:2px 0 12px calc(-1 * (var(--margin) + var(--gap)));font:400 23px/1.15 "Caveat","Bradley Hand",cursive;color:var(--ink);transform:rotate(-2deg)}
