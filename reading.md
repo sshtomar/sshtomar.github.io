@@ -30,6 +30,10 @@ title: Reading
       <span class="reading-title">The Hundred-Page Machine Learning Book</span>
       <span class="reading-author">by Andriy Burkov</span>
     </li>
+    <li>
+      <span class="reading-title">Evals for AI Engineers: Systematically Measuring and Improving AI Applications</span>
+      <span class="reading-author">by Shreya Shankar and Hamel Husain</span>
+    </li>
   </ul>
 </section>
 
